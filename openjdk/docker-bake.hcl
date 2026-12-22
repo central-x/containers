@@ -56,33 +56,39 @@ function "if" {
 # Targets
 #***************************************************************************
 target "openjdk" {
-  name   = "openjdk-${java}${replace(version.code, ".", "_")}-${os.name}"
+  name = "openjdk-${java}${replace(version.code, ".", "_")}-${os.name}"
   matrix = {
     // 版本
     version = flatten([
       // 8
       if(contains(["all", "8"], "${ENV_VERSION}"), {
         major = "8"
-        code  = "8.0.504"
-        zulu  = "8.96.0.205"
+        code  = "8.0.514"
+        zulu  = "8.98.0.201"
       }),
       // 11
       if(contains(["all", "11"], "${ENV_VERSION}"), {
         major = "11"
-        code  = "11.0.32.1"
-        zulu  = "11.90.205"
+        code  = "11.0.33.1"
+        zulu  = "11.92.201"
       }),
       // 17
       if(contains(["all", "17"], "${ENV_VERSION}"), {
         major = "17"
-        code  = "17.0.20.1"
-        zulu  = "17.68.203"
+        code  = "17.0.21.1"
+        zulu  = "17.70.201"
       }),
       // 21
       if(contains(["all", "21"], "${ENV_VERSION}"), {
         major = "21"
-        code  = "21.0.12.1"
-        zulu  = "21.52.203"
+        code  = "21.0.13.1"
+        zulu  = "21.54.201"
+      }),
+      // 25
+      if(contains(["all", "25"], "${ENV_VERSION}"), {
+        major = "25"
+        code  = "25.0.5.1"
+        zulu  = "25.38.201"
       })
     ])
     // java 类型
@@ -111,9 +117,9 @@ target "openjdk" {
   contexts = {
     image = os.image
   }
-  inherits   = ["_platforms", "_labels"]
+  inherits = ["_platforms", "_labels"]
   dockerfile = "Dockerfile"
-  labels     = {
+  labels = {
     "org.opencontainers.image.title"        = "open${java}"
     "org.opencontainers.image.description"  = "Azul Zulu Builds of Open${upper(java)} Packaged by CentralX"
     "org.opencontainers.image.distribution" = os.description
